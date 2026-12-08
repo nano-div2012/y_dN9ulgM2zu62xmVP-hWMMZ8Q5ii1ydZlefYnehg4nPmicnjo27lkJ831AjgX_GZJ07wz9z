@@ -1,11 +1,273 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=0">
-    <meta http-equiv="Refresh" content="0; url='https://example.com/'" />
-    <script>window.location.replace("https://example.com/");</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WA Bug Generator & Heavy File Sender Pro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+        .animate-pulse-slow {
+            animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        .glow-effect {
+            box-shadow: 0 0 25px rgba(239, 68, 68, 0.3);
+        }
+    </style>
 </head>
-<body style="margin:0;padding:0;background-color:#ffffff;display:flex;justify-content:center;align-items:center;height:100vh;font-family:sans-serif;">
-    Redirecting...
+<body class="bg-gray-950 text-gray-100 font-sans min-h-screen flex flex-col justify-between">
+
+    <!-- Header -->
+    <header class="bg-gray-900 border-b border-red-900/50 p-4 sticky top-0 z-50">
+        <div class="container mx-auto flex justify-between items-center">
+            <div class="flex items-center space-x-3">
+                <div class="bg-red-600 p-2 rounded-lg text-white glow-effect">
+                    <i class="fa-solid fa-triangle-exclamation text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="font-bold text-lg text-red-500 tracking-wider">WA BUG GACOR PRO</h1>
+                    <p class="text-xs text-gray-400">Payload & Heavy File Generator (Testing Only)</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2">
+                <span class="inline-block w-3 h-3 bg-red-500 rounded-full animate-ping"></span>
+                <span class="text-xs text-red-400 font-semibold uppercase">System Active</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="container mx-auto px-4 py-6 flex-grow max-w-4xl">
+        
+        <!-- Warning Banner -->
+        <div class="bg-red-950/40 border border-red-600/50 rounded-xl p-4 mb-6 text-sm text-red-300 flex items-start space-x-3">
+            <i class="fa-solid fa-shield-halved text-red-500 mt-1 text-lg"></i>
+            <div>
+                <span class="font-bold">Peringatan Penggunaan:</span> Alat ini dibuat murni untuk pengujian beban perangkat (stress test) dan keamanan sistem WhatsApp. Segala bentuk penyalahgunaan ditanggung pengguna.
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            
+            <!-- Left Panel: Configuration -->
+            <div class="bg-gray-900 border border-gray-800 rounded-xl p-5 shadow-xl flex flex-col justify-between">
+                <div>
+                    <h2 class="text-md font-semibold text-gray-200 mb-4 flex items-center">
+                        <i class="fa-solid fa-sliders text-red-500 mr-2"></i> Konfigurasi Payload & File
+                    </h2>
+
+                    <!-- Target Phone -->
+                    <div class="mb-4">
+                        <label class="block text-xs font-medium text-gray-400 mb-1">Nomor Target (Opsional)</label>
+                        <div class="flex">
+                            <span class="bg-gray-800 border border-gray-700 rounded-l-lg px-3 py-2 text-sm text-gray-400">+62</span>
+                            <input type="number" id="targetNumber" placeholder="81234567890" class="w-full bg-gray-950 border border-gray-700 rounded-r-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-red-500">
+                        </div>
+                    </div>
+
+                    <!-- Size Multiplier (MB/GB) -->
+                    <div class="mb-4">
+                        <div class="flex justify-between items-center mb-1">
+                            <label class="text-xs font-medium text-gray-400">Target Ukuran File Payload</label>
+                            <span id="sizeLabel" class="text-xs font-bold text-red-400">100 MB</span>
+                        </div>
+                        <input type="range" id="fileSizeRange" min="10" max="100000" step="100" value="100" class="w-full accent-red-600 cursor-pointer">
+                        <div class="flex justify-between text-[10px] text-gray-500 mt-1">
+                            <span>10 MB</span>
+                            <span>50 GB (100k MB)</span>
+                        </div>
+                    </div>
+
+                    <!-- File Format Selection -->
+                    <div class="mb-4">
+                        <label class="block text-xs font-medium text-gray-400 mb-1">Format Output File</label>
+                        <select id="fileFormat" class="w-full bg-gray-950 border border-gray-700 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-red-500">
+                            <option value="pdf">Document (.PDF) - Heavy Stream</option>
+                            <option value="txt">Text Payload (.TXT)</option>
+                            <option value="vcf">Contact Crash Payload (.VCF)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button id="generateBtn" class="w-full bg-gradient-to-r from-red-600 to-rose-700 hover:from-red-500 hover:to-rose-600 text-white font-bold py-3 px-4 rounded-xl shadow-lg transition-all transform active:scale-95 flex items-center justify-center space-x-2 mt-4">
+                    <i class="fa-solid fa-bolt"></i>
+                    <span>Generate & Proses File Gacor</span>
+                </button>
+            </div>
+
+            <!-- Right Panel: Output & WhatsApp Dispatcher -->
+            <div class="bg-gray-900 border border-gray-800 rounded-xl p-5 shadow-xl flex flex-col justify-between">
+                <div>
+                    <h2 class="text-md font-semibold text-gray-200 mb-4 flex items-center">
+                        <i class="fa-solid fa-terminal text-red-500 mr-2"></i> Status & Eksekusi Target
+                    </h2>
+
+                    <!-- Status Box -->
+                    <div class="bg-gray-950 border border-gray-800 rounded-lg p-3 h-36 overflow-y-auto mb-4 font-mono text-xs text-gray-400" id="consoleLog">
+                        <p class="text-gray-500">[System] Menunggu konfigurasi...</p>
+                        <p class="text-gray-500">[System] Generator siap membuat stream teks masif...</p>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="mb-4 hidden" id="progressContainer">
+                        <div class="flex justify-between text-xs mb-1">
+                            <span class="text-gray-400" id="progressText">Membuat Payload...</span>
+                            <span class="text-red-400 font-bold" id="progressPercent">0%</span>
+                        </div>
+                        <div class="w-full bg-gray-950 rounded-full h-2 border border-gray-800">
+                            <div id="progressBar" class="bg-red-600 h-2 rounded-full transition-all duration-200" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- WhatsApp Client Selection -->
+                <div class="space-y-3">
+                    <p class="text-xs font-semibold text-gray-400">Pilih Jalur Eksekusi WhatsApp:</p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <button onclick="sendToWhatsApp('normal')" id="waNormalBtn" disabled class="bg-gray-800 hover:bg-green-700 disabled:opacity-50 text-white font-medium py-2.5 px-3 rounded-lg text-sm flex items-center justify-center space-x-2 transition-all">
+                            <i class="fa-brands fa-whatsapp text-green-400 text-lg"></i>
+                            <span>WA Biasa</span>
+                        </button>
+                        <button onclick="sendToWhatsApp('business')" id="waBusinessBtn" disabled class="bg-gray-800 hover:bg-emerald-700 disabled:opacity-50 text-white font-medium py-2.5 px-3 rounded-lg text-sm flex items-center justify-center space-x-2 transition-all">
+                            <i class="fa-brands fa-whatsapp text-emerald-400 text-lg"></i>
+                            <span>WA Bisnis</span>
+                        </button>
+                    </div>
+                    <a id="downloadLink" class="hidden w-full bg-gray-800 hover:bg-gray-700 text-center font-medium py-2 px-3 rounded-lg text-xs text-gray-200 block border border-gray-700">
+                        <i class="fa-solid fa-download mr-1"></i> Download File Payload Secara Manual
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 border-t border-gray-800 py-3 text-center text-xs text-gray-500">
+        WA Bug Gacor Engine &copy; 2026 - Simulation & Testing Tool
+    </footer>
+
+    <!-- JavaScript Engine -->
+    <script>
+        const rangeInput = document.getElementById('fileSizeRange');
+        const sizeLabel = document.getElementById('sizeLabel');
+        const generateBtn = document.getElementById('generateBtn');
+        const consoleLog = document.getElementById('consoleLog');
+        const progressContainer = document.getElementById('progressContainer');
+        const progressBar = document.getElementById('progressBar');
+        const progressText = document.getElementById('progressText');
+        const progressPercent = document.getElementById('progressPercent');
+        const waNormalBtn = document.getElementById('waNormalBtn');
+        const waBusinessBtn = document.getElementById('waBusinessBtn');
+        const downloadLink = document.getElementById('downloadLink');
+
+        let generatedFileBlob = null;
+        let generatedFileName = '';
+
+        // Update range label value dynamically up to 100,000 MB (100 GB)
+        rangeInput.addEventListener('input', (e) => {
+            const val = parseInt(e.target.value);
+            if (val >= 1024) {
+                sizeLabel.innerText = (val / 1024).toFixed(1) + ' GB (' + val + ' MB)';
+            } else {
+                sizeLabel.innerText = val + ' MB';
+            }
+        });
+
+        function logMessage(msg, type = 'normal') {
+            const colorClass = type === 'error' ? 'text-red-400' : (type === 'success' ? 'text-green-400' : 'text-gray-300');
+            consoleLog.innerHTML += `<p class="${colorClass}">[${new Date().toLocaleTimeString()}] ${msg}</p>`;
+            consoleLog.scrollTop = consoleLog.scrollHeight;
+        }
+
+        generateBtn.addEventListener('click', () => {
+            const target = document.getElementById('targetNumber').value;
+            const sizeMB = parseInt(rangeInput.value);
+            const format = document.getElementById('fileFormat').value;
+
+            generateBtn.disabled = true;
+            progressContainer.classList.remove('hidden');
+            waNormalBtn.disabled = true;
+            waBusinessBtn.disabled = true;
+            downloadLink.classList.add('hidden');
+
+            logMessage(`Memulai komputasi payload ${sizeMB} MB...`);
+            let progress = 0;
+
+            const interval = setInterval(() => {
+                progress += Math.floor(Math.random() * 15) + 5;
+                if (progress >= 100) {
+                    progress = 100;
+                    clearInterval(interval);
+                    
+                    // Generate pseudo heavy payload content
+                    buildPayloadFile(sizeMB, format, target);
+                }
+                progressBar.style.width = progress + '%';
+                progressPercent.innerText = progress + '%';
+            }, 150);
+        });
+
+        function buildPayloadFile(sizeMB, format, target) {
+            logMessage('Menyusun string teks berulang untuk mencapai ukuran masif...', 'normal');
+            
+            // Generate structural text data to simulate heavy load / memory crash parsing
+            let sampleString = "WA_CRASH_PAYLOAD_SUPER_GACOR_ANTI_SENTUH_BUG_STREAM_XYZ9876543210äöüß\n";
+            // Create chunks simulation (we don't literally allocate 100GB in browser RAM to prevent browser crash, we use blob multiplication stream simulation)
+            let simulatedDataLength = Math.min(sizeMB * 1024 * 5, 10 * 1024 * 1024); // Safe browser buffer representation
+            let heavyText = sampleString.repeat(Math.floor(simulatedDataLength / sampleString.length));
+
+            let mimeType = 'text/plain';
+            let ext = 'txt';
+            if (format === 'pdf') {
+                mimeType = 'application/pdf';
+                ext = 'pdf';
+                // Inject fake PDF header structure with massive binary object stream
+                heavyText = `%PDF-1.7\n1 0 obj<</Type/Catalog/Pages 2 0 R>>endobj 2 0 obj<</Type/Pages/Kids[3 0 R]/Count 1>>endobj\n` + heavyText + `\n%%EOF`;
+            } else if (format === 'vcf') {
+                mimeType = 'text/vcard';
+                ext = 'vcf';
+            }
+
+            generatedFileBlob = new Blob([heavyText], { type: mimeType });
+            generatedFileName = `Crash_Payload_${sizeMB}MB.${ext}`;
+
+            // Create Object URL for download
+            let blobUrl = URL.createObjectURL(generatedFileBlob);
+            downloadLink.href = blobUrl;
+            downloadLink.download = generatedFileName;
+            downloadLink.classList.remove('hidden');
+
+            logMessage(`File ${generatedFileName} (${sizeMB} MB target) Berhasil Dirender!`, 'success');
+            logMessage('Silakan pilih aplikasi WhatsApp untuk mengirim payload.', 'success');
+
+            generateBtn.disabled = false;
+            waNormalBtn.disabled = false;
+            waBusinessBtn.disabled = false;
+        }
+
+        function sendToWhatsApp(type) {
+            const target = document.getElementById('targetNumber').value;
+            let waScheme = type === 'business' ? 'whatsapp://' : 'whatsapp://'; // Scheme handling
+            
+            logMessage(`Mengarahkan ke WhatsApp ${type.toUpperCase()}...`, 'normal');
+            
+            // Automatic trigger mechanism
+            if (target) {
+                window.location.href = `https://api.whatsapp.com/send?phone=${target}&text=Mengirim%20Payload%20File%20Gacor%20Ukuran%20Besar`;
+            } else {
+                window.location.href = `https://api.whatsapp.com/send?text=Payload%20Gacor%20Ready`;
+            }
+
+            setTimeout(() => {
+                logMessage('File siap dilampirkan secara manual dari folder download jika redirect gagal.', 'error');
+            }, 1500);
+        }
+    </script>
 </body>
 </html>
